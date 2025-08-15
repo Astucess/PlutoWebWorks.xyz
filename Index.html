@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PlutoWebWorks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-main: #111116;
+  --accent: #7c88fd;
+  --white: #fff;
+  --nav-bg: #151520fa;
+  --nav-select: #b6befd;
+  --button-shadow: 0 0 36px 10px #6a76ef33;
+}
+body, html {
+  margin:0; padding:0;
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+nav {
+  width: 100%;
+  background: var(--nav-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 46px;
+  position: fixed;
+  top: 0; left: 0; height: 72px;
+  box-sizing: border-box;
+  z-index: 20;
+}
+.logo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+.logo span { color: var(--accent); font-weight:900; }
+.nav-links {
+  display: flex; gap: 38px; font-size: 1.17rem; align-items: center;
+}
+.nav-link {
+  color: var(--white); text-decoration: none;
+  font-weight: 500; letter-spacing:0.01em; padding-bottom:3px; opacity:0.87;
+  transition: color 0.16s, opacity 0.18s;
+  position:relative;
+}
+.nav-link.active, .nav-link:hover { color: var(--nav-select); opacity:1; }
+.nav-link.active::after {
+  content:""; display:block; margin:2px auto 0; width:26px; height:2px; border-radius:1px; background:var(--accent);
+}
+.bg-circle {
+  position: absolute; border-radius:50%; pointer-events:none; z-index: 0;
+  background: radial-gradient(circle, rgba(124,136,253,0.17) 55%, transparent 100%);
+  filter: blur(0.5vw); left:-180px; top:220px; width:400px; height:400px;
+}
+.bg-circle-top {
+  left:auto; right:22vw; top:6vw; width:180px; height:180px;
+  background: radial-gradient(circle, rgba(124,136,253,0.10) 30%, transparent 100%);
+  filter: blur(7px);
+}
+.landing {
+  min-height: 100vh;
+  padding: 112px 0 0 0;
+  position: relative;
+  display:flex; flex-direction:column; align-items:center; z-index:1;
+}
+.main-content { max-width:850px; margin:0 auto; padding:0 20px; width:100%; }
+.main-title {
+  font-size: 4.8rem; font-weight: 900; margin:42px 0 0 0; line-height:1.02; letter-spacing:-2px;
+  color: var(--white); z-index:2; position:relative;
+}
+.main-title .gradient {
+  color: var(--accent); text-shadow: 0 0 38px #7c88fd33, 0 0 6px #7c88fd44;
+}
+.main-desc {
+  margin:34px 0 0 0; font-size:1.38rem; color:#b3bbd6; max-width: 600px; font-weight:400; line-height:1.34;
+}
+.buttons-row {
+  display:flex; gap:26px; margin:56px 0 0 0; position:relative; z-index:2;
+}
+.button {
+  padding:16px 46px; font-size:1.09rem; border-radius:32px; font-weight:700; border:none; outline:none;
+  cursor:pointer; letter-spacing:0.04em; box-shadow: var(--button-shadow);
+  background: var(--accent); color: var(--white);
+  transition:background 0.19s,color 0.19s,box-shadow 0.25s; position:relative; overflow:hidden;
+}
+.button:hover { background: #5560e8; box-shadow:0 0 60px 18px #7c88fd55; }
+.button.secondary {
+  background:transparent; border:2px solid var(--accent); color:var(--accent); box-shadow:none;
+}
+.button.secondary:hover { background:#1b1f27; color:var(--white); box-shadow:0 0 24px 8px #7c88fd44; }
+.scroll-indicator {
+  margin:52px auto 0 auto; text-align:center; color:#7c88fd; font-size:1rem; opacity:0.94; z-index:2;
+  position:relative; user-select:none; letter-spacing:0.05em;
+}
+.mouse-icon {
+  width: 24px; height: 38px; border: 2px solid #7c88fd; border-radius: 14px;
+  margin: 9px auto 0 auto; position: relative; background: transparent;
+}
+.mouse-icon .wheel {
+  width: 5px; height: 10px; background: #7c88fd; border-radius: 2.5px; position: absolute; left: 50%; top: 7px;
+  transform: translateX(-50%); animation: scrollWheel 1.6s infinite;
+}
+@keyframes scrollWheel { 0%{opacity:1;transform:translateX(-50%)translateY(0);}
+  100%{opacity:0;transform:translateX(-50%)translateY(15px);}
+}
+.section { max-width:850px; margin:0 auto; padding:140px 20px 50px 20px; min-height:80vh; }
+.section h2 { font-size:2.5rem; font-weight:900; color:var(--accent); margin-bottom:1.2rem; }
+.section p { font-size:1.2rem; color:#c8c8ef; margin:14px 0 0 0; }
+.section ul, .section ol { margin:10px 0 0 20px; color:#e6e8ff; line-height:1.6;}
+.section blockquote {
+  font-style:italic; color:#b4b9da; border-left:3px solid var(--accent); padding-left:1rem; margin:16px 0;
+  font-size:1.14rem; background:rgba(40,48,83,0.11); border-radius:7px;
+}
+.section input, .section textarea {
+  width:100%; padding:12px 12px; border-radius:8px; font-size:1.09rem; border:none; margin:6px 0 16px 0;
+  background:#181a22; color:#b3bbd6;
+}
+.section input:focus, .section textarea:focus { outline:2px solid var(--accent); }
+.section label { font-weight:700; color:var(--white); display:block; margin-top:16px;}
+.section .button {margin-top:16px;}
+.section .contact-details p, .section .contact-details a {font-size:1.12rem; color:#b3bbd6;}
+.section .contact-details a { color:var(--accent); text-decoration:underline;}
+@media (max-width:900px) {
+  .main-title {font-size:2.8rem;}
+  .section h2 {font-size:1.38rem;}
+  nav{padding:0 12vw;}
+}
+@media (max-width:600px) {
+  nav {padding:0 6px;}
+  .logo {font-size:1.3rem;}
+  .nav-links {gap:12px;font-size:0.98rem;}
+  .main-content, .section {padding:0 10px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-circle"></div>
+<div class="bg-circle bg-circle-top"></div>
+<nav>
+  <div class="logo">Pluto<span>WebWorks</span></div>
+  <div class="nav-links">
+    <a href="#hero" class="nav-link active">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#testimonials" class="nav-link">Testimonials</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+<section class="landing" id="hero">
+  <div class="main-content">
+    <div class="main-title">Elevate Your <span class="gradient">Digital</span><br>Presence</div>
+    <div class="main-desc">
+      We craft high-performance, visually stunning websites that convert visitors into customers.<br>
+      Our bespoke web solutions are designed to make your brand stand out in the digital landscape.
+    </div>
+    <div class="buttons-row">
+      <button class="button" id="btnServices">EXPLORE SERVICES</button>
+      <button class="button secondary" id="btnContact">GET IN TOUCH</button>
+    </div>
+    <div class="scroll-indicator">
+      <div>Scroll Down</div>
+      <div class="mouse-icon"><div class="wheel"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section interactive-about" id="about">
+  <h2>About PlutoWebWorks</h2>
+  <div class="about-content">
+    <p><strong>PlutoWebWorks</strong> is a boutique web development studio founded in 2020 with a passion for creating exceptional digital experiences. We combine cutting-edge technology with thoughtful design to build websites that not only look stunning but deliver real business results.</p>
+
+    <p>Our team of expert developers, designers, and strategists work closely with each client to understand their unique needs and goals. We believe in a collaborative approach, treating every project as a partnership rather than just another client engagement.</p>
+
+    <p>What sets us apart is our commitment to performance and user experience. In an age where attention spans are shrinking, we build websites that load blazingly fast and engage visitors from the first click. Our sites consistently outperform competitors in key metrics like page speed, conversion rates, and SEO performance.</p>
+
+    <p>We specialize in working with startups, small businesses, and entrepreneurs who need a powerful online presence but don't have the resources for a large in-house team. Whether you're launching a new product, rebranding your business, or need to modernize an outdated site, we have the expertise to make it happen.</p>
+  </div>
+
+  <h3>Our Team</h3>
+  <div class="team-cards">
+    <div class="team-card">
+      <h4>Lead Developer</h4>
+      <p>With over 10 years of experience in web development, Alex specializes in React, Three.js, and performance optimization.</p>
+    </div>
+    <div class="team-card">
+      <h4>Creative Director</h4>
+      <p>Sarah brings a keen eye for design and user experience, ensuring every project is both beautiful and functional.</p>
+    </div>
+    <div class="team-card">
+      <h4>Project Manager</h4>
+      <p>David keeps projects on track and ensures seamless communication between our team and clients.</p>
+    </div>
+  </div>
+
+  <div class="about-extra">
+    <p>We constantly explore new technologies and techniques to deliver cutting-edge solutions.</p>
+    <p>Honest communication and ethical practices are at the heart of everything we do.</p>
+    <p>We settle for nothing less than the highest quality in our work and client relationships.</p>
+  </div>
+
+  <h3>Our Technology Stack</h3>
+  <div class="tech-stack">
+    <ul>
+      <li>HTML5, CSS3, JavaScript (ES6+)</li>
+      <li>React.js, Next.js, Three.js</li>
+      <li>GSAP, Node.js, Express</li>
+      <li>MongoDB, Firebase</li>
+      <li>Webpack, Babel, Git</li>
+    </ul>
+  </div>
+
+  <p class="client-trust">We've had the privilege of working with amazing companies across various industries.</p>
+
+  <style>
+    .interactive-about {
+      max-width: 850px;
+      margin: 0 auto 70px auto;
+      padding: 20px 15px;
+      background: #121225;
+      border-radius: 16px;
+      box-shadow: 0 0 24px 6px rgba(124,136,253,0.12);
+      transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+    }
+    .interactive-about:hover {
+      box-shadow: 0 0 40px 18px rgba(124,136,253,0.35);
+    }
+    .interactive-about h2, .interactive-about h3 {
+      color: var(--accent);
+      cursor: default;
+      user-select: none;
+    }
+    .about-content p, .about-extra p, .client-trust {
+      color: #c3c6e9dd;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      transition: color 0.3s ease;
+    }
+    .about-content p:hover, .about-extra p:hover {
+      color: var(--accent);
+    }
+    .team-cards {
+      display: flex;
+      gap: 26px;
+      margin: 32px 0 40px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .team-card {
+      background: #1f2135;
+      border-radius: 14px;
+      padding: 24px 20px;
+      flex: 1 1 260px;
+      box-shadow: 0 0 18px 4px rgba(124,136,253,0.1);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+    .team-card:hover {
+      box-shadow: 0 0 40px 12px rgba(124,136,253,0.33);
+      transform: translateY(-8px);
+    }
+    .team-card h4 {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .team-card p {
+      color: #bfc3efdd;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .tech-stack {
+      background: #1e1f35;
+      border-radius: 14px;
+      padding: 26px 30px;
+      box-shadow: 0 0 28px 8px rgba(124,136,253,0.14);
+      margin-bottom: 20px;
+    }
+    .tech-stack ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 6px 20px;
+      color: #c0c4f3dd;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .client-trust {
+      font-style: italic;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1rem;
+      color: #a1a3d8cc;
+      user-select: none;
+      margin-top: 8px;
+    }
+    @media (max-width: 700px) {
+      .team-cards {
+        flex-direction: column;
+      }
+      .team-card {
+        flex: none;
+        width: 100%;
+      }
+      .tech-stack ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services" class="section">
+  <h2>Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Custom Website Development</h3>
+      <p>Bespoke websites built from scratch tailored to your brand and business needs using cutting-edge technologies like React, Next.js, and Three.js for performance and interactivity.</p>
+    </div>
+    <div class="service-card">
+      <h3>Mobile & Desktop Optimization</h3>
+      <p>Prioritizing mobile traffic with fully responsive layouts that perform flawlessly across all devices without sacrificing desktop experience.</p>
+    </div>
+    <div class="service-card">
+      <h3>SEO & Analytics</h3>
+      <p>Comprehensive SEO strategies combined with advanced analytics tools to build visibility, attract quality traffic, and track your website's success.</p>
+    </div>
+    <div class="service-card">
+      <h3>Performance & Speed</h3>
+      <p>Optimization of every element for lightning-fast load times and smooth user experience, ensuring visitor retention and search engine ranking improvements.</p>
+    </div>
+    <div class="service-card">
+      <h3>Maintenance & Security</h3>
+      <p>Ongoing site maintenance to keep your website secure, up-to-date, and performing optimally with reliable backups and monitoring.</p>
+    </div>
+    <div class="service-card">
+      <h3>User Experience & Design</h3>
+      <p>Beautiful, intuitive interfaces crafted to guide your visitors toward meaningful actions and enhanced conversion rates.</p>
+    </div>
+  </div>
+
+  <style>
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .service-card {
+      background: #121225;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 0 25px 6px rgba(124,136,253,0.15);
+      transition: box-shadow 0.35s ease, transform 0.3s ease;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .service-card:hover {
+      box-shadow: 0 0 50px 15px rgba(124,136,253,0.45);
+      transform: translateY(-8px);
+    }
+    .service-card h3 {
+      font-weight: 800;
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .service-card p {
+      font-size: 1rem;
+      color: #c2c5ecdd;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    @media (max-width:600px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</section>
+
+
+<!-- PRICING SECTION -->
+<section id="pricing" class="section">
+  <h2>Pricing</h2>
+  <p>We offer flexible pricing options to suit businesses of all sizes. All plans include our premium support and performance guarantee.</p>
+  <div class="pricing-cards">
+    <div class="card basic">
+      <h3>Basic Plan</h3>
+      <div class="price">$500</div>
+      <ul>
+        <li>Perfect for small businesses and personal brands getting started online.</li>
+        <li>Custom website design</li>
+        <li>Responsive layout</li>
+        <li>Basic SEO optimization</li>
+        <li>Standard support</li>
+      </ul>
+      <button class="button primary">Choose Basic</button>
+    </div>
+    <div class="card business">
+      <h3>Business Plan</h3>
+      <div class="price">$1,000</div>
+      <ul>
+        <li>Popular package for growing businesses</li>
+        <li>All Basic features included</li>
+        <li>Advanced SEO & analytics</li>
+        <li>Performance optimization</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="button primary">Choose Business</button>
+    </div>
+    <div class="card expert">
+      <h3>Expert Plan</h3>
+      <div class="price">$2,000</div>
+      <ul>
+        <li>Custom solutions for large businesses</li>
+        <li>All Business features included</li>
+        <li>Dedicated account manager</li>
+        <li>Full maintenance & updates</li>
+        <li>Premium support 24/7</li>
+      </ul>
+      <button class="button primary">Choose Expert</button>
+    </div>
+  </div>
+  <p style="margin-top:1.8rem;">
+    Project timelines vary by complexity. We'll provide a detailed schedule after consultation. Monthly maintenance plans start at $99/month.
+  </p>
+  <p>
+    Hosting recommendations available. Domain registration assistance offered.
+  </p>
+  <p>
+    Custom solutions available for unique requirements.<br>
+    <a href="#" style="color: var(--accent); text-decoration: underline;">Request Custom Quote</a>
+  </p>
+
+  <style>
+    .pricing-cards {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #121225;
+      border-radius: 16px;
+      box-shadow: 0 0 40px 6px rgba(124,136,253,0.15);
+      padding: 32px 28px 36px 28px;
+      max-width: 280px;
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: box-shadow 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .card:hover {
+      box-shadow: 0 0 50px 14px rgba(124,136,253,0.45);
+      border-color: var(--accent);
+    }
+    .card h3 {
+      font-weight: 700;
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .price {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+      color: white;
+      text-shadow: 0 0 15px var(--accent);
+    }
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px 0;
+      width: 100%;
+      color: #c9cbf4dd;
+      font-size: 1rem;
+    }
+    .card ul li {
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+      top: 2px;
+    }
+    .card button {
+      margin-top: auto;
+      width: 100%;
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 56px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 0 40px 12px var(--accent);
+      transition: background 0.25s ease, box-shadow 0.35s ease;
+    }
+    .card button:hover {
+      background: #5c68e4;
+      box-shadow: 0 0 60px 20px rgba(124,136,253,0.73);
+    }
+    @media (max-width: 930px) {
+      .pricing-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials" class="section">
+  <h2>Testimonials</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <blockquote>
+        "PlutoWebWorks completely transformed our online presence. Our conversion rates increased by 140% within the first month of launching our new site. The attention to detail and strategic approach was unlike any other agency we've worked with."
+      </blockquote>
+      <div class="author">Mark T. <span>— CEO, Stellar Retail</span></div>
+    </div>
+    <div class="testimonial-card">
+      <blockquote>
+        "Working with PlutoWebWorks was a game-changer for our e-commerce business. They not only delivered a stunning website but also optimized it for speed and conversions. Our revenue increased by 85% in the first quarter post-launch."
+      </blockquote>
+      <div class="author">Priya S. <span>— Founder, Urban Bazaar</span></div>
+    </div>
+    <div class="testimonial-card">
+      <blockquote>
+        "The team at PlutoWebWorks understood our vision perfectly and executed it flawlessly. Our new website has become our most powerful sales tool, with visitors spending 3x longer on site and our lead generation up by 120%."
+      </blockquote>
+      <div class="author">Carlos D. <span>— Growth Lead, FinEdge</span></div>
+    </div>
+    <div class="testimonial-card">
+      <blockquote>
+        "Their technical expertise and creative talent are unmatched. Super responsive, and the results speak for themselves."
+      </blockquote>
+      <div class="author">Sarah J. <span>— CTO, FreshStart</span></div>
+    </div>
+  </div>
+
+  <style>
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 30px;
+    }
+    .testimonial-card {
+      background: #121225;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 0 25px 6px rgba(124,136,253,0.15);
+      transition: box-shadow 0.35s ease, transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      cursor: default;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 0 50px 15px rgba(124,136,253,0.45);
+      transform: translateY(-7px);
+    }
+    blockquote {
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.45;
+      margin: 0 0 18px 0;
+      color: #c9ccebdd;
+    }
+    .author {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+    .author span {
+      font-weight: 400;
+      color: #b4b7d1;
+      margin-left: 8px;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 600px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+  </style>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section">
+  <h2>Contact</h2>
+  <p>Have a project in mind or questions about our services? Fill out the form below and we'll get back to you within 24 hours.</p>
+  <form id="contactForm" aria-label="Contact form">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" placeholder="Mr, Mrs, etc." required />
+
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required />
+
+    <label for="email">Your Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+    <label for="message">Your Message</label>
+    <textarea id="message" name="message" rows="6" placeholder="Write your message here" required></textarea>
+
+    <button type="submit" class="button primary">Send Message</button>
+  </form>
+  <div style="margin-top: 2rem; font-size: 1rem; color: var(--text-secondary);">
+    <p><strong>Email:</strong> PlutoWebWorks@gmail.com</p>
+    <p><strong>Phone:</strong> +91 7060782247</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("7boRlNtGqSbIh5NEM");
+    })();
+
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // THIS stops default form submit/reload behavior
+      emailjs.sendForm('service_w4hkqg1', 'template_tw3ywbo', this)
+        .then(() => {
+          alert('Message sent successfully!');
+          this.reset();
+        }, (error) => {
+          alert('Failed to send message. Please try again later.');
+          console.error('EmailJS error:', error);
+        });
+    });
+  </script>
+</section>
+
+<script>
+// Navigation smooth scroll and active state
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const id = link.getAttribute('href').slice(1);
+    const section = document.getElementById(id);
+    if(section) {
+      section.scrollIntoView({ behavior:'smooth' });
+      navLinks.forEach(lnk=>lnk.classList.remove('active'));
+      link.classList.add('active');
+      history.replaceState(null, null, '#'+id);
+    }
+  });
+});
+
+// Hero buttons smooth scroll
+document.getElementById('btnServices').onclick = () => {
+  document.getElementById('services').scrollIntoView({behavior:'smooth'});
+  setActive('services');
+};
+document.getElementById('btnContact').onclick = () => {
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  setActive('contact');
+};
+function setActive(id) {
+  navLinks.forEach(lnk=>lnk.classList.toggle('active', lnk.getAttribute('href')===`#${id}`));
+}
+
+// Update section/nav active on scroll
+window.addEventListener('scroll',()=>{
+  const sections = ['hero','about','services','pricing','testimonials','contact'];
+  let current='hero';
+  const pos = window.scrollY + 85;
+  for(const id of sections){
+    const el=document.getElementById(id); if(el && pos>=el.offsetTop)current=id;
+  }
+  navLinks.forEach(lnk=>lnk.classList.toggle('active',lnk.getAttribute('href')===`#${current}`));
+  history.replaceState(null, null, '#'+current);
+});
+
+// ESC navigates to hero
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('hero').scrollIntoView({behavior:'smooth'});
+    setActive('hero');
+  }
+});
+</script>
+</body>
+</html>
